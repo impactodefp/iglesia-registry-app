@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Añadir fuente Inter como buena práctica de Tailwind/moderna */
+body {
+  font-family: 'Inter', sans-serif;
+}

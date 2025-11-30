@@ -7,8 +7,8 @@ import { Card, Toast } from './UIComponents';
 export const LoginForm = ({ onLoginSuccess }) => {
   const { loginUser } = useAuth();
   const [selectedRole, setSelectedRole] = useState('admin');
-  const [email, setEmail] = useState(DEFAULT_USERS.admin.email);
-  const [password, setPassword] = useState(DEFAULT_USERS.admin.password);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [notification, setNotification] = useState(null);
@@ -35,18 +35,11 @@ export const LoginForm = ({ onLoginSuccess }) => {
     setLoading(false);
   };
 
-  const handleQuickLogin = (roleKey) => {
-    const user = DEFAULT_USERS[roleKey];
-    setSelectedRole(roleKey);
-    setEmail(user.email);
-    setPassword(user.password);
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-xl">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">🙏 Iglesia</h1>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">🙏 Iglesia MMM Boston Medellín</h1>
           <p className="text-gray-600">Sistema de Gestión de Miembros</p>
         </div>
 
@@ -116,59 +109,6 @@ export const LoginForm = ({ onLoginSuccess }) => {
             {loading ? '⏳ Iniciando sesión...' : '🔐 Iniciar Sesión'}
           </Button>
         </form>
-
-        {/* Acceso Rápido */}
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <p className="text-xs text-gray-500 text-center mb-3 font-medium">Acceso Rápido (Demo):</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              onClick={() => handleQuickLogin('admin')}
-              disabled={loading}
-              className="p-2 text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 rounded border border-red-200 transition disabled:opacity-50"
-            >
-              👨‍💼 Admin
-            </button>
-            <button
-              onClick={() => handleQuickLogin('creator')}
-              disabled={loading}
-              className="p-2 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 rounded border border-blue-200 transition disabled:opacity-50"
-            >
-              ✏️ Creador
-            </button>
-            <button
-              onClick={() => handleQuickLogin('viewer')}
-              disabled={loading}
-              className="p-2 text-xs font-semibold bg-green-50 hover:bg-green-100 text-green-700 rounded border border-green-200 transition disabled:opacity-50"
-            >
-              👁️ Visualizador
-            </button>
-          </div>
-          <p className="text-xs text-gray-400 text-center mt-3">
-            Haz clic para rellenar automáticamente
-          </p>
-        </div>
-
-        {/* Credenciales por Rol */}
-        <div className="mt-6 pt-6 border-t border-gray-200 bg-gray-50 rounded-lg p-4">
-          <p className="text-xs font-bold text-gray-700 mb-3">📋 Credenciales de Prueba:</p>
-          <div className="space-y-2 text-xs">
-            <div>
-              <p className="font-semibold text-red-700">👨‍💼 Administrador</p>
-              <p className="text-gray-600">admin@iglesia.com</p>
-              <p className="text-gray-600">Admin123!</p>
-            </div>
-            <div>
-              <p className="font-semibold text-blue-700">✏️ Creador</p>
-              <p className="text-gray-600">creador@iglesia.com</p>
-              <p className="text-gray-600">Creator123!</p>
-            </div>
-            <div>
-              <p className="font-semibold text-green-700">👁️ Visualizador</p>
-              <p className="text-gray-600">visualizador@iglesia.com</p>
-              <p className="text-gray-600">Viewer123!</p>
-            </div>
-          </div>
-        </div>
 
         {/* Notificaciones */}
         {notification && (
